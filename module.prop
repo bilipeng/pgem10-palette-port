@@ -1,0 +1,6 @@
+id=pgem10_palette_manual
+name=PGEM10 调色盘手动开关
+version=v1.0
+versionCode=1
+author=Codex
+description=Find X10 Pro Max 调色盘移植（免重启）。在 KernelSU 模块卡片点「执行」一键开/关调色盘，无需重启。
