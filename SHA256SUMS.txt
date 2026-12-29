@@ -1,0 +1,2 @@
+36cba1569e41c4a88ce68d3bb4037189b6d428a6fb202356428c8c319f50fa8f  pgem10_palette_manual-v1.1.zip
+d2e89e915691205db79cf20ba9286039bd4ba6919cd6b1353ceb07f3d41bb474  OmniCam-AIComp-X6v7-signed.apk
