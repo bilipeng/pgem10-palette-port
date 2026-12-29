@@ -10,11 +10,13 @@ STATE="$MODDIR/state"
 CAM=com.oplus.camera
 BT=/odm/etc/camera/basictone
 CFG=/odm/etc/camera/config/oplus_camera_config
+FEATURE=/odm/etc/camera/config/camera_unit_feature_config.protobuf
 LUT=/odm/etc/camera/meishe_lut
 LUT_CTX=u:object_r:vendor_configs_file:s0
 
 is_on() {
-    grep -q " $BT " /proc/self/mountinfo 2>/dev/null
+    grep -q " $BT " /proc/self/mountinfo 2>/dev/null \
+        && grep -q " $FEATURE " /proc/self/mountinfo 2>/dev/null
 }
 
 unmount_all() {
@@ -30,15 +32,21 @@ unmount_all() {
     done
     n=0
     while [ $n -lt 8 ]; do
+        umount "$FEATURE" 2>/dev/null || break
+        n=$((n + 1))
+    done
+    n=0
+    while [ $n -lt 8 ]; do
         umount "$LUT" 2>/dev/null || break
         n=$((n + 1))
     done
 }
 
 mount_all() {
-    chcon -R "$LUT_CTX" "$PAYLOAD/basictone" "$PAYLOAD/config/oplus_camera_config" "$PAYLOAD/meishe_lut" 2>/dev/null
+    chcon -R "$LUT_CTX" "$PAYLOAD/basictone" "$PAYLOAD/config/oplus_camera_config" "$PAYLOAD/config/camera_unit_feature_config.protobuf" "$PAYLOAD/meishe_lut" 2>/dev/null
     mount -t none -o bind "$PAYLOAD/basictone" "$BT" || return 1
     mount -t none -o bind "$PAYLOAD/config/oplus_camera_config" "$CFG" || return 1
+    mount -t none -o bind "$PAYLOAD/config/camera_unit_feature_config.protobuf" "$FEATURE" || return 1
     mount -t none -o bind "$PAYLOAD/meishe_lut" "$LUT" || return 1
     return 0
 }
